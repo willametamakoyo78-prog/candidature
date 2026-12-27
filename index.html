@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Email de Liaume</title>
+<style>body{margin:0;background:#161616;font-family:Helvetica,Arial,sans-serif;text-align:center;padding:16px}button{border:0;border-radius:999px;padding:14px 24px;font-size:16px;font-weight:700;background:#eb5d2b;color:#111;margin-bottom:14px;cursor:pointer}p{color:#ccc;font-size:14px}#mail{background:#fff;max-width:640px;margin:0 auto}</style></head>
+<body>
+<button id="copy">Copier l'email</button><p id="msg">Puis colle-le dans un nouveau message Gmail.</p>
+<div id="mail">
+<table role="presentation" width="640" cellpadding="0" cellspacing="0" border="0" align="center" style="width:100%;max-width:640px;margin:0 auto;border-collapse:collapse;background:#f9f2e6">
+<tr><td style="padding:0;font-size:0;line-height:0"><a href="fiche.html"><img src="bmw.gif" width="640" height="420" alt="BMW XM noire qui recule dans un parking" style="display:block;width:100%;max-width:640px;height:auto;border:0"></a></td></tr>
+<tr><td style="padding:0;font-size:0;line-height:0"><a href="fiche.html"><img src="tampon.gif" width="640" height="540" alt="Apprendre chez les meilleurs. Bonjour, j'ai terminé ma terminale et, avant de me former au métier d'aide-soignant, j'aimerais découvrir votre savoir-faire. L'automobile me passionne et le commerce m'intéresse. Si vous pouviez m'accueillir une semaine ou deux, je serais heureux d'apprendre. Merci pour votre temps. Liaume, 06 64 90 78 93, Île-de-France et toute la France" style="display:block;width:100%;max-width:640px;height:auto;border:0"></a></td></tr>
+</table>
+</div>
+<script>
+document.getElementById('copy').onclick=async()=>{
+  const box=document.getElementById('mail').cloneNode(true), msg=document.getElementById('msg');
+  box.querySelectorAll('img').forEach(i=>i.setAttribute('src',new URL(i.getAttribute('src'),location.href).href));
+  box.querySelectorAll('a').forEach(a=>a.setAttribute('href',new URL(a.getAttribute('href'),location.href).href));
+  if(location.protocol!=='https:'){msg.textContent="Mets d'abord ce dossier en ligne (HTTPS), puis ouvre cette page depuis son adresse.";return}
+  try{await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([box.innerHTML],{type:'text/html'}),'text/plain':new Blob([new URL('fiche.html',location.href).href],{type:'text/plain'})})]);
+    msg.textContent='Email copié. Colle-le dans Gmail.'}
+  catch(e){msg.textContent='Copie bloquée : essaie avec Chrome ou Safari à jour.'}
+};
+</script>
+</body></html>
